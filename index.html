@@ -168,6 +168,52 @@ footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-si
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ft{font-variant-numeric:tabular-nums}
 
+
+/* contact */
+.cta .shead{margin-bottom:clamp(30px,5vw,60px)}
+.mail{all:unset;display:block;width:100%;cursor:pointer;position:relative;padding:10px 0 26px;border-bottom:1px solid var(--line)}
+.mail:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:8px}
+.ml{display:block;font-weight:900;font-stretch:125%;font-size:clamp(28px,6.6vw,104px);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.ml span{display:inline-block;transition:color .25s;will-change:transform}
+.ml span.at{color:var(--acc)}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;color:var(--mute);transition:color .3s}
+.hint::before{content:"";width:22px;height:1px;background:currentColor}
+.mail:hover .hint{color:var(--ink)}
+#burst{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.crow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.cform{display:grid;gap:26px}
+.fld{position:relative}
+.fld input,.fld textarea{width:100%;font:500 19px "Archivo",sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid #ffffff33;padding:26px 0 12px;outline:0;resize:vertical;border-radius:0}
+.fld label{position:absolute;left:0;top:26px;color:var(--mute);font-size:19px;pointer-events:none;transition:transform .4s var(--ease),font-size .4s var(--ease),color .3s;transform-origin:left top}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{transform:translateY(-24px);font-size:13px;color:var(--acc)}
+.fld i{position:absolute;left:0;bottom:0;height:2px;width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.fld input:focus~i,.fld textarea:focus~i{transform:scaleX(1)}
+.fld.err i{transform:scaleX(1);background:#ff3355}
+.fld.err{animation:shake .4s}
+@keyframes shake{25%{translate:-8px}50%{translate:6px}75%{translate:-3px}}
+.factions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.send{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:0 28px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:700 17px "Archivo",sans-serif;cursor:pointer;position:relative;overflow:hidden;isolation:isolate}
+.send::before{content:"";position:absolute;inset:0;background:var(--acc);border-radius:inherit;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.send:hover{color:#fff}.send:hover::before{transform:none}
+.send svg{transition:transform .5s var(--ease)}.send:hover svg{transform:translateX(5px)}
+.send:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.fnote{font-size:15px;color:var(--mute);flex-basis:100%}
+.send.wa{background:#25d366;color:#04230f}
+.send.wa::before{background:var(--ink)}
+.send.wa:hover{color:var(--bg)}
+.mag.wa{background:#25d366;color:#04230f}
+.mag.wa:hover{background:var(--ink);color:var(--bg)}
+.mag svg{display:inline-block;margin-bottom:6px}
+.cside{display:grid;gap:34px;justify-items:start}
+.clinks{display:grid;gap:4px;width:100%}
+.clinks a{display:grid;gap:2px;padding:16px 0;border-top:1px solid var(--line);transition:padding .4s var(--ease)}
+.clinks a:hover{padding-left:12px}
+.clinks small{font-size:12px;color:var(--mute)}
+.clinks b{font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:30px;z-index:85;translate:-50% 0;background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transform:translateY(30px) scale(.9);transition:opacity .4s,transform .5s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:none}
+@media(max-width:800px){.crow{grid-template-columns:minmax(0,1fr)}.cside{grid-template-columns:auto minmax(0,1fr);align-items:center}}
+@media(max-width:520px){.cside{grid-template-columns:minmax(0,1fr)}.ml{white-space:normal;overflow-wrap:anywhere}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sgrid div:nth-child(2){border-right:0}.sgrid div:nth-child(3){padding-left:0}.sgrid div:nth-child(n+3){border-top:1px solid var(--line);margin-top:28px}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.links a:not(.pill){display:none}.hero .meta .wrap{flex-direction:column;align-items:start}.scrollcue{display:none}.sgrid div{padding-right:12px}.sgrid div+div{padding-left:12px}.mag{width:140px;height:140px;font-size:15px}.body h3{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .card.rv{opacity:1;transform:none}.js h2 .w>span{transform:none}.about .big span{color:var(--ink)}}
@@ -180,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav id="nav"><div class="wrap">
 <a class="logo" href="#topo" aria-label="Paulo Jorge, início"><b><i>PJ</i></b>Paulo Jorge</a>
-<div class="links"><a href="#projetos"><span data-t="Projetos">Projetos</span></a><a href="#sobre"><span data-t="Sobre">Sobre</span></a><a class="pill" href="https://github.com/paulosoujava" target="_blank" rel="noopener"><span data-t="GitHub ↗">GitHub ↗</span></a></div>
+<div class="links"><a href="#projetos"><span data-t="Projetos">Projetos</span></a><a href="#sobre"><span data-t="Sobre">Sobre</span></a><a href="#contato"><span data-t="Contato">Contato</span></a><a class="pill" href="https://github.com/paulosoujava" target="_blank" rel="noopener"><span data-t="GitHub ↗">GitHub ↗</span></a></div>
 </div></nav>
 
 <header class="hero" id="topo">
@@ -214,13 +260,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <div class="term"><div class="tb"><i></i><i></i><i></i><span>~/paulo — zsh</span></div><pre id="term"></pre></div>
 </div></section>
 
-<section class="cta"><div class="wrap">
-<h2 class="split">Bora criar algo?</h2>
-<div class="row">
-<p class="kicker">Todos os projetos acima estão publicados e funcionando. O código mora no GitHub.</p>
-<a class="mag" id="mag" href="https://github.com/paulosoujava" target="_blank" rel="noopener"><span>Ver meu<br>GitHub ↗</span></a>
+<section class="cta" id="contato"><div class="wrap">
+<div class="shead"><h2 class="split">Vamos conversar?</h2><p class="kicker">Tem uma ideia, um projeto ou só quer trocar uma ideia sobre código? Me chama no WhatsApp ou manda um e-mail.</p></div>
+<button class="mail" id="mail" type="button" aria-label="Copiar o e-mail paulosoujava@gmail.com"><span class="ml" id="ml">paulosoujava@gmail.com</span><span class="hint mono" id="hint">Clique para copiar</span></button>
+<canvas id="burst" aria-hidden="true"></canvas>
+<div class="crow">
+<form class="cform" id="cform" novalidate>
+<div class="fld"><input id="fn" name="fn" placeholder=" " autocomplete="name" required><label for="fn">Seu nome</label><i></i></div>
+<div class="fld"><input id="fe" name="fe" type="email" placeholder=" " autocomplete="email"><label for="fe">Seu e-mail (opcional)</label><i></i></div>
+<div class="fld"><textarea id="fm" name="fm" rows="3" placeholder=" " required></textarea><label for="fm">Sua mensagem</label><i></i></div>
+<div class="factions"><button class="send wa" type="submit" value="wa"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Enviar no WhatsApp</span></button><button class="send" type="submit" value="mail"><span>Enviar por e-mail</span><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><p class="fnote" id="fnote" role="status"></p></div>
+</form>
+<div class="cside">
+<a class="mag wa" id="mag" href="https://wa.me/5548996297813" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><br>Chamar no<br>WhatsApp</span></a>
+<div class="clinks">
+<a href="https://wa.me/5548996297813" target="_blank" rel="noopener"><small class="mono">WhatsApp</small><b>(48) 99629-7813 ↗</b></a>
+<a href="mailto:paulosoujava@gmail.com"><small class="mono">E-mail</small><b>paulosoujava@gmail.com</b></a>
+<a href="https://github.com/paulosoujava" target="_blank" rel="noopener"><small class="mono">GitHub</small><b>github.com/paulosoujava ↗</b></a>
 </div>
-</div></section>
+</div>
+</div>
+</div>
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+</section>
 
 <footer><div class="wrap"><span>© <span id="yr">2026</span> Paulo Jorge</span><span class="ft mono" id="clock">--:--</span></div></footer>
 
@@ -468,6 +530,65 @@ const scramble=el=>{if(RM)return;const nodes=[];const walk=n=>{n.childNodes.forE
   const tick=()=>{f++;nodes.forEach(([n,t])=>{n.textContent=[...t].map((ch,i)=>ch===" "?" ":(i/t.length*tot<f-8?ch:chars[Math.floor(Math.random()*chars.length)])).join("")});if(f<tot+10)requestAnimationFrame(tick);else nodes.forEach(([n,t])=>n.textContent=t)};
   setTimeout(tick,1500)};
 scramble(sub);
+
+
+/* ---------- contact ---------- */
+const EMAIL="paulosoujava@gmail.com",WA="5548996297813";
+const ml=document.getElementById("ml"),mailBtn=document.getElementById("mail"),hint=document.getElementById("hint"),toast=document.getElementById("toast");
+ml.innerHTML=[...EMAIL].map(c=>`<span class="${c==="@"?"at":""}">${esc(c)}</span>`).join("");
+const letters=[...ml.children];
+const lst=letters.map(()=>({y:0,r:0,s:1,ty:0,tr:0,ts:1}));
+let lmx=-9999,lmy=-9999,lActive=false;
+if(FINE&&!RM){
+  mailBtn.addEventListener("pointermove",e=>{lmx=e.clientX;lmy=e.clientY;lActive=true});
+  mailBtn.addEventListener("pointerleave",()=>{lActive=false});
+  const loopL=t=>{
+    letters.forEach((el,i)=>{const st=lst[i];
+      if(lActive){const b=el.getBoundingClientRect(),cxl=b.left+b.width/2,cyl=b.top+b.height/2,d=Math.hypot(lmx-cxl,lmy-cyl),k=Math.max(0,1-d/220);
+        st.ty=-k*38;st.tr=(lmx<cxl?1:-1)*k*14;st.ts=1+k*.35;el.style.color=k>.35?`hsl(${10+k*30},100%,${60+k*10}%)`:""}
+      else{st.ty=Math.sin(t*.003+i*.45)*3;st.tr=0;st.ts=1;el.style.color=""}
+      st.y+=(st.ty-st.y)*.18;st.r+=(st.tr-st.r)*.18;st.s+=(st.ts-st.s)*.18;
+      el.style.transform=`translateY(${st.y.toFixed(2)}px) rotate(${st.r.toFixed(2)}deg) scale(${st.s.toFixed(3)})`});
+    requestAnimationFrame(loopL)};
+  requestAnimationFrame(loopL);
+}
+const bc=document.getElementById("burst"),bx=bc.getContext("2d");let bparts=[],bRun=false;
+const burst=(x,y)=>{
+  if(RM)return;const d=Math.min(devicePixelRatio||1,2);bc.width=innerWidth*d;bc.height=innerHeight*d;bx.setTransform(d,0,0,d,0,0);
+  const cols=["#ff4d2e","#ffb547","#f2efe9","#3dd6ff","#b6f24a"];
+  for(let i=0;i<140;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*12;bparts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,s:3+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1})}
+  if(!bRun){bRun=true;const f=()=>{bx.clearRect(0,0,innerWidth,innerHeight);
+    bparts.forEach(p=>{p.vy+=.35;p.vx*=.98;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life-=.012;bx.save();bx.globalAlpha=Math.max(0,p.life);bx.translate(p.x,p.y);bx.rotate(p.r);bx.fillStyle=p.c;bx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);bx.restore()});
+    bparts=bparts.filter(p=>p.life>0&&p.y<innerHeight+40);if(bparts.length)requestAnimationFrame(f);else{bRun=false;bx.clearRect(0,0,innerWidth,innerHeight)}};f()}
+};
+let tt;const showToast=m=>{toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2600)};
+mailBtn.addEventListener("click",e=>{
+  const x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;
+  const done=()=>{burst(x,y);hint.textContent="Copiado!";showToast("✓ E-mail copiado: "+EMAIL);setTimeout(()=>hint.textContent="Clique para copiar",2600);
+    if(!RM)letters.forEach((el,i)=>el.animate([{transform:"translateY(0)"},{transform:"translateY(-30px) rotate(-8deg)"},{transform:"translateY(0)"}],{duration:600,delay:i*25,easing:"cubic-bezier(.2,.8,.2,1)",composite:"add"}))};
+  try{navigator.clipboard.writeText(EMAIL).then(done,()=>{showToast("Meu e-mail: "+EMAIL)})}catch(err){showToast("Meu e-mail: "+EMAIL)}
+});
+const form=document.getElementById("cform"),fnote=document.getElementById("fnote");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=form.fn.value.trim(),em=form.fe.value.trim(),m=form.fm.value.trim();let ok=true;
+  [[form.fn,n],[form.fm,m]].forEach(([el,v])=>{const f=el.parentElement;f.classList.remove("err");if(!v){void f.offsetWidth;f.classList.add("err");ok=false}});
+  if(!ok){fnote.textContent="Preencha seu nome e a mensagem.";return}
+  const via=(e.submitter&&e.submitter.value)||"wa",btn=e.submitter||form.querySelector(".send");
+  const b=btn.getBoundingClientRect();burst(b.left+b.width/2,b.top+b.height/2);
+  if(via==="wa"){
+    const txt=`Olá Paulo! Sou ${n}${em?` (${em})`:""}.\n\n${m}`;
+    fnote.textContent="Abrindo o WhatsApp…";
+    const w=window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,"_blank","noopener");
+    if(!w)location.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
+    setTimeout(()=>fnote.textContent="Se nada abriu, chame no (48) 99629-7813",2500);
+  }else{
+    const subject=`Contato pelo portfólio — ${n}`,body=`${m}\n\n— ${n}${em?` (${em})`:""}`;
+    fnote.textContent="Abrindo seu app de e-mail…";
+    location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setTimeout(()=>fnote.textContent="Se nada abriu, escreva direto para "+EMAIL,2500);
+  }
+});
 
 /* ---------- clock ---------- */
 const clock=document.getElementById("clock");
